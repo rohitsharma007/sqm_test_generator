@@ -9,3 +9,5 @@ accelerate
 torch
 ollama
 requests
+selenium
+webdriver-manager
