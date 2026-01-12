@@ -8,9 +8,7 @@
   <packaging>pom</packaging>
 
   <modules>
-    <module>sqm-api</module>
     <module>sqm-web</module>
-    <module>sqm-suite</module>
   </modules>
 
   <properties>
