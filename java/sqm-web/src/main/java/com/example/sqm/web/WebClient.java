@@ -16,6 +16,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class WebClient {
     private final WebDriver driver;
@@ -135,5 +140,209 @@ public class WebClient {
 
     public void quit() {
         try { driver.quit(); } catch (Exception ignored) {}
+    }
+
+    // ========== WEB SCRAPING METHODS ==========
+
+    /**
+     * Extract text content from a single element
+     * @param cssSelector CSS selector for the element
+     * @return Extracted text or error message
+     */
+    public String extractText(String cssSelector) {
+        try {
+            WebElement el = wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector(cssSelector)));
+            return el.getText();
+        } catch (Exception e) {
+            return "EXTRACT_ERROR:" + e.getMessage();
+        }
+    }
+
+    /**
+     * Extract text content from multiple elements
+     * @param cssSelector CSS selector for the elements
+     * @return List of extracted text values
+     */
+    public List<String> extractAllText(String cssSelector) {
+        try {
+            List<WebElement> elements = driver.findElements(By.cssSelector(cssSelector));
+            return elements.stream()
+                    .map(WebElement::getText)
+                    .filter(text -> text != null && !text.trim().isEmpty())
+                    .collect(Collectors.toList());
+        } catch (Exception e) {
+            List<String> error = new ArrayList<>();
+            error.add("EXTRACT_ERROR:" + e.getMessage());
+            return error;
+        }
+    }
+
+    /**
+     * Extract attribute value from an element
+     * @param cssSelector CSS selector for the element
+     * @param attribute Attribute name (e.g., "href", "src", "class")
+     * @return Attribute value or error message
+     */
+    public String extractAttribute(String cssSelector, String attribute) {
+        try {
+            WebElement el = wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector(cssSelector)));
+            String value = el.getAttribute(attribute);
+            return value != null ? value : "";
+        } catch (Exception e) {
+            return "EXTRACT_ERROR:" + e.getMessage();
+        }
+    }
+
+    /**
+     * Extract all links (href attributes) from anchor tags
+     * @param cssSelector CSS selector for anchor elements (e.g., "a", ".nav a")
+     * @return List of URLs
+     */
+    public List<String> extractLinks(String cssSelector) {
+        try {
+            List<WebElement> elements = driver.findElements(By.cssSelector(cssSelector));
+            return elements.stream()
+                    .map(el -> el.getAttribute("href"))
+                    .filter(href -> href != null && !href.trim().isEmpty())
+                    .collect(Collectors.toList());
+        } catch (Exception e) {
+            List<String> error = new ArrayList<>();
+            error.add("EXTRACT_ERROR:" + e.getMessage());
+            return error;
+        }
+    }
+
+    /**
+     * Extract all image sources from img tags
+     * @param cssSelector CSS selector for image elements (e.g., "img", ".gallery img")
+     * @return List of image URLs
+     */
+    public List<String> extractImages(String cssSelector) {
+        try {
+            List<WebElement> elements = driver.findElements(By.cssSelector(cssSelector));
+            return elements.stream()
+                    .map(el -> el.getAttribute("src"))
+                    .filter(src -> src != null && !src.trim().isEmpty())
+                    .collect(Collectors.toList());
+        } catch (Exception e) {
+            List<String> error = new ArrayList<>();
+            error.add("EXTRACT_ERROR:" + e.getMessage());
+            return error;
+        }
+    }
+
+    /**
+     * Extract table data into a list of maps (each row as a map)
+     * @param tableSelector CSS selector for the table element
+     * @return List of rows, where each row is a map of column headers to cell values
+     */
+    public List<Map<String, String>> extractTable(String tableSelector) {
+        List<Map<String, String>> tableData = new ArrayList<>();
+        try {
+            WebElement table = wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector(tableSelector)));
+
+            // Extract headers
+            List<WebElement> headerElements = table.findElements(By.cssSelector("thead th, thead td"));
+            if (headerElements.isEmpty()) {
+                // Try first row as headers
+                headerElements = table.findElements(By.cssSelector("tr:first-child th, tr:first-child td"));
+            }
+
+            List<String> headers = headerElements.stream()
+                    .map(WebElement::getText)
+                    .collect(Collectors.toList());
+
+            if (headers.isEmpty()) {
+                // Generate default headers
+                int colCount = table.findElements(By.cssSelector("tr:first-child td")).size();
+                for (int i = 0; i < colCount; i++) {
+                    headers.add("Column" + (i + 1));
+                }
+            }
+
+            // Extract rows
+            List<WebElement> rows = table.findElements(By.cssSelector("tbody tr"));
+            if (rows.isEmpty()) {
+                // Try all rows except first (if first was used as header)
+                rows = table.findElements(By.cssSelector("tr"));
+                if (!rows.isEmpty() && !headerElements.isEmpty()) {
+                    rows = rows.subList(1, rows.size());
+                }
+            }
+
+            for (WebElement row : rows) {
+                List<WebElement> cells = row.findElements(By.cssSelector("td, th"));
+                if (cells.isEmpty()) continue;
+
+                Map<String, String> rowData = new HashMap<>();
+                for (int i = 0; i < cells.size() && i < headers.size(); i++) {
+                    rowData.put(headers.get(i), cells.get(i).getText());
+                }
+                tableData.add(rowData);
+            }
+
+        } catch (Exception e) {
+            Map<String, String> error = new HashMap<>();
+            error.put("ERROR", e.getMessage());
+            tableData.add(error);
+        }
+        return tableData;
+    }
+
+    /**
+     * Extract structured data from multiple elements with multiple attributes
+     * @param itemSelector CSS selector for items (e.g., ".product")
+     * @param fields Map of field names to CSS selectors relative to each item
+     * @return List of maps containing extracted data for each item
+     */
+    public List<Map<String, String>> extractStructuredData(String itemSelector, Map<String, String> fields) {
+        List<Map<String, String>> results = new ArrayList<>();
+        try {
+            List<WebElement> items = driver.findElements(By.cssSelector(itemSelector));
+
+            for (WebElement item : items) {
+                Map<String, String> itemData = new HashMap<>();
+                for (Map.Entry<String, String> field : fields.entrySet()) {
+                    try {
+                        WebElement fieldElement = item.findElement(By.cssSelector(field.getValue()));
+                        itemData.put(field.getKey(), fieldElement.getText());
+                    } catch (Exception e) {
+                        itemData.put(field.getKey(), "");
+                    }
+                }
+                results.add(itemData);
+            }
+
+        } catch (Exception e) {
+            Map<String, String> error = new HashMap<>();
+            error.put("ERROR", e.getMessage());
+            results.add(error);
+        }
+        return results;
+    }
+
+    /**
+     * Extract all text content from the entire page
+     * @return Page text content
+     */
+    public String extractPageText() {
+        try {
+            return driver.findElement(By.tagName("body")).getText();
+        } catch (Exception e) {
+            return "EXTRACT_ERROR:" + e.getMessage();
+        }
+    }
+
+    /**
+     * Count elements matching a selector
+     * @param cssSelector CSS selector
+     * @return Count of matching elements
+     */
+    public int countElements(String cssSelector) {
+        try {
+            return driver.findElements(By.cssSelector(cssSelector)).size();
+        } catch (Exception e) {
+            return -1;
+        }
     }
 }
