@@ -2,7 +2,8 @@
 
 This project demonstrates a data ingestion and test generation pipeline:
 
-- Java SQM libraries for Web and API with 10 reusable methods each
+- Java SQM libraries for Web and API with 10+ reusable methods each
+- **NEW**: Web scraping capabilities with data export (JSON, CSV)
 - ADO test case template (YAML) for non-linear, step-based test cases
 - Vector database (FAISS) storing embeddings of the Java libraries and templates
 - Retriever + Prompt + LLM chain to generate test cases and TestNG-style scripts using SQM libraries
@@ -72,12 +73,76 @@ sed -n '1,120p' outputs/ado_testcases.yaml
 sed -n '1,120p' outputs/TestSuiteGenerated.java
 ```
 
+## Web Scraping Features
+
+The framework now includes comprehensive web scraping capabilities:
+
+### Quick Start - Scraping Examples
+
+```bash
+# Run table scraping example
+cd java
+mvn clean test -Dtest=TestScrapingTable
+
+# Run product scraping example (with JSON export)
+mvn clean test -Dtest=TestScrapingProducts
+
+# Run advanced scraping examples
+mvn clean test -Dtest=TestScrapingAdvanced
+```
+
+### Available Scraping Methods
+
+**WebClient** (11 new methods):
+- `extractText(selector)` - Extract text from single element
+- `extractAllText(selector)` - Extract text from multiple elements
+- `extractAttribute(selector, attribute)` - Extract any attribute value
+- `extractLinks(selector)` - Extract all href attributes
+- `extractImages(selector)` - Extract all src attributes
+- `extractTable(selector)` - Extract table data as List<Map>
+- `extractStructuredData(itemSelector, fields)` - Extract structured items
+- `extractPageText()` - Extract all page text
+- `countElements(selector)` - Count matching elements
+
+**ScraperClient** (high-level API with data export):
+- `scrapeToJson(url, itemSelector, fields, outputPath)` - Scrape and save to JSON
+- `scrapeTableToCsv(url, tableSelector, outputPath)` - Scrape table to CSV
+- `scrapeLinks(url, selector)` - Scrape links from page
+- `scrapeImages(url, selector)` - Scrape images from page
+- `scrapeText(url, selector)` - Scrape text elements
+
+### Example Usage
+
+```java
+// Scrape product data to JSON
+ScraperClient scraper = new ScraperClient();
+Map<String, String> fields = new HashMap<>();
+fields.put("name", "h4 a");
+fields.put("price", ".price");
+
+scraper.scrapeToJson(
+    "https://demo.opencart.com/",
+    ".product-thumb",
+    fields,
+    "target/scraped-data/products.json"
+);
+scraper.quit();
+```
+
+📖 **Full Documentation**: See [docs/web_scraping_guide.md](docs/web_scraping_guide.md) for comprehensive guide, examples, and best practices.
+
 ## Structure
 
 ```
 java/
   sqm-api/src/main/java/com/example/sqm/api/ApiClient.java
-  sqm-web/src/main/java/com/example/sqm/web/WebClient.java
+  sqm-web/src/main/java/com/example/sqm/web/
+    WebClient.java      # Extended with scraping methods
+    ScraperClient.java  # High-level scraping with data export
+  sqm-suite/src/test/java/com/example/sqm/suite/
+    TestScrapingTable.java
+    TestScrapingProducts.java
+    TestScrapingAdvanced.java
 templates/
   ado_testcase_template.yaml
 pipeline/
@@ -85,6 +150,9 @@ pipeline/
   generate.py
 examples/inputs/
   acceptance_criteria.md
+  scraping_scenario.md  # Example scraping scenario
+docs/
+  web_scraping_guide.md  # Comprehensive scraping documentation
 outputs/
 ```
 
