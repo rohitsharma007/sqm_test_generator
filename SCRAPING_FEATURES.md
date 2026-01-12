@@ -101,7 +101,6 @@ Example scenario document for AI generation pipeline:
 Updated to include ScraperClient.java in FAISS index:
 ```python
 SRC_FILES = [
-    BASE / "java/sqm-api/src/main/java/com/example/sqm/api/ApiClient.java",
     BASE / "java/sqm-web/src/main/java/com/example/sqm/web/WebClient.java",
     BASE / "java/sqm-web/src/main/java/com/example/sqm/web/ScraperClient.java",  # NEW
     BASE / "templates/ado_testcase_template.yaml",

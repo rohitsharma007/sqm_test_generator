@@ -89,7 +89,7 @@ The agent will create:
 
 ```bash
 # Copy generated test to suite
-cp outputs/SmartTestGenerated.java java/sqm-suite/src/test/java/com/example/sqm/suite/
+cp outputs/SmartTestGenerated.java java/sqm-web/src/test/java/com/example/sqm/web/
 
 # Run the test
 cd java

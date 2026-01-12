@@ -199,10 +199,10 @@ User: URL + "search for laptop, click first result"
 **Java**:
 - `java/sqm-web/src/main/java/com/example/sqm/web/SmartWebClient.java` (400 lines)
 - `java/sqm-web/src/main/java/com/example/sqm/web/ScraperClient.java` (220 lines)
-- `java/sqm-suite/src/test/java/com/example/sqm/suite/TestSmartAutomation.java` (180 lines)
-- `java/sqm-suite/src/test/java/com/example/sqm/suite/TestScrapingTable.java`
-- `java/sqm-suite/src/test/java/com/example/sqm/suite/TestScrapingProducts.java`
-- `java/sqm-suite/src/test/java/com/example/sqm/suite/TestScrapingAdvanced.java`
+- `java/sqm-web/src/test/java/com/example/sqm/web/TestSmartAutomation.java` (180 lines)
+- `java/sqm-web/src/test/java/com/example/sqm/web/TestScrapingTable.java`
+- `java/sqm-web/src/test/java/com/example/sqm/web/TestScrapingProducts.java`
+- `java/sqm-web/src/test/java/com/example/sqm/web/TestScrapingAdvanced.java`
 
 **Documentation**:
 - `docs/smart_automation_guide.md` (1000+ lines)

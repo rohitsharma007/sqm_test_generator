@@ -9,10 +9,9 @@
 
 ### 2.1 Layers
 - Presentation & Control: CLI/Dev tools to run pipeline and tests (`pipeline/*.py`, Maven/TestNG). Provides commands to ingest, generate, and execute.
-- Application Services: 
-  - Test Suite (`java/sqm-suite`): TestNG test cases orchestrating flows.
+- Application Services:
+  - Test Suite (`java/sqm-web`): TestNG test cases orchestrating flows.
   - Web Client (`java/sqm-web`): Selenium helpers encapsulating browser actions.
-  - API (stub) (`java/sqm-api`): placeholder for service APIs if needed.
 - Data & Knowledge: Vector store (`.vector_store/faiss_index`), outputs (`outputs/*.yaml`), templates (`templates/*.yaml`), examples (`examples/inputs/*`).
 - Integration: Azure DevOps (ADO) for test case sourcing via REST APIs; optional cloud storage for artifacts.
 
@@ -100,7 +99,7 @@ flowchart LR
 
 ### 3.8 Test Planning & Execution
 - Planning: Assemble tests based on YAML and enrichment outputs.
-- Execution: `sqm-suite` drives Selenium via `WebClient`; reports and screenshots stored under `target/`.
+- Execution: `sqm-web` drives Selenium via `WebClient`; reports and screenshots stored under `target/`.
 - Observability: Logs from helpers (`click`, `type`, `wait`), screenshots for evidence.
 
 ## 4. Interfaces & Data Contracts
@@ -114,7 +113,7 @@ flowchart LR
 - Dependencies: Python `requirements.txt`, Java/Maven, Chrome.
 - Build & Run:
   - Pipeline: `python pipeline/ingest.py` → `python pipeline/generate.py`.
-  - Tests: `mvn -f java/pom.xml -pl sqm-suite -am test`.
+  - Tests: `mvn -f java/pom.xml -pl sqm-web -am test`.
 
 ## 6. Security & Compliance
 - PAT scope: Minimum read scopes for Work Items and Test Management.
@@ -123,7 +122,7 @@ flowchart LR
 
 ## 7. Observability & Quality
 - Logs: CLI and Maven outputs; explicit wait logs.
-- Artifacts: Screenshots under `java/sqm-suite/target/screenshots`.
+- Artifacts: Screenshots under `java/sqm-web/target/screenshots`.
 - Metrics (future): Test pass rate, flake rate, ingestion success count.
 
 ## 8. Risks & Mitigations
