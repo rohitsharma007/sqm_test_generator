@@ -126,6 +126,6 @@ System.out.println("Found " + images.size() + " images");
 `scraping`, `data-extraction`, `e-commerce`, `json-export`, `automation`
 
 ## Related Files
-- **Java Test**: `java/sqm-suite/src/test/java/com/example/sqm/suite/TestScrapingProducts.java`
+- **Java Test**: `java/sqm-web/src/test/java/com/example/sqm/web/TestScrapingProducts.java`
 - **WebClient**: `java/sqm-web/src/main/java/com/example/sqm/web/WebClient.java`
 - **ScraperClient**: `java/sqm-web/src/main/java/com/example/sqm/web/ScraperClient.java`

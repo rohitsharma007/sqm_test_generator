@@ -239,7 +239,7 @@ python smart_agent.py \
 
 ### 6. TestSmartAutomation (Java)
 
-**File**: `java/sqm-suite/src/test/java/com/example/sqm/suite/TestSmartAutomation.java` (~180 lines)
+**File**: `java/sqm-web/src/test/java/com/example/sqm/web/TestSmartAutomation.java` (~180 lines)
 
 **Purpose**: Comprehensive examples demonstrating SmartWebClient
 
@@ -485,7 +485,7 @@ mvn test -Dtest=SmartTestGenerated
 
 **Java**:
 5. `java/sqm-web/src/main/java/com/example/sqm/web/SmartWebClient.java` (400 lines)
-6. `java/sqm-suite/src/test/java/com/example/sqm/suite/TestSmartAutomation.java` (180 lines)
+6. `java/sqm-web/src/test/java/com/example/sqm/web/TestSmartAutomation.java` (180 lines)
 
 **Documentation**:
 7. `docs/smart_automation_guide.md` (1000+ lines)

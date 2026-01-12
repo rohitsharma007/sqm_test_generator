@@ -24,5 +24,5 @@ Expected Result:
 - User lands on the Dashboard page after login and sees a visible `Dashboard` header.
 
 Traceability:
-- Script file: `java/sqm-suite/src/test/java/com/example/sqm/suite/TestOrangeHrmLogin.java`
+- Script file: `java/sqm-web/src/test/java/com/example/sqm/web/TestOrangeHrmLogin.java`
 - Key selectors: `input[name='username']`, `input[name='password']`, `button[type='submit']`, `[class*='oxd-topbar-header-title']`

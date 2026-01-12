@@ -232,12 +232,11 @@ smart.quit();
 
 ```
 java/
-  sqm-api/src/main/java/com/example/sqm/api/ApiClient.java
   sqm-web/src/main/java/com/example/sqm/web/
     WebClient.java       # Extended with scraping methods
     ScraperClient.java   # High-level scraping with data export
     SmartWebClient.java  # 🤖 Smart automation with dynamic element discovery
-  sqm-suite/src/test/java/com/example/sqm/suite/
+  sqm-web/src/test/java/com/example/sqm/web/
     TestScrapingTable.java
     TestScrapingProducts.java
     TestScrapingAdvanced.java
@@ -278,7 +277,7 @@ cd java
 mvn -q -DskipTests=false test
 ```
 
-This compiles `sqm-api` and `sqm-web`, and runs tests in `sqm-suite`. The generated `outputs/TestSuiteGenerated.java` is copied into the suite at build time and executed by TestNG.
+This compiles `sqm-web` and runs tests. The generated `outputs/TestSuiteGenerated.java` is copied into the test suite at build time and executed by TestNG.
 
 ## Azure DevOps Push (ADO)
 

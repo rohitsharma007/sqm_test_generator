@@ -8,7 +8,6 @@ from langchain.docstore.document import Document
 
 BASE = Path(__file__).resolve().parents[1]
 SRC_FILES = [
-    BASE / "java/sqm-api/src/main/java/com/example/sqm/api/ApiClient.java",
     BASE / "java/sqm-web/src/main/java/com/example/sqm/web/WebClient.java",
     BASE / "java/sqm-web/src/main/java/com/example/sqm/web/ScraperClient.java",
     BASE / "templates/ado_testcase_template.yaml",

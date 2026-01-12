@@ -629,7 +629,7 @@ mvn clean test -Dtest=TestScrapingAdvanced
 ## Support
 
 For issues or questions:
-- Check existing test examples in `java/sqm-suite/src/test/java/`
+- Check existing test examples in `java/sqm-web/src/test/java/`
 - Review scenario documentation in `examples/inputs/`
 - Refer to main README for pipeline setup
 

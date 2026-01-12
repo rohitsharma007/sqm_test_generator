@@ -22,5 +22,5 @@ Expected Result:
 - (Optional for real browser) The destination page loads with HTTP 200 and relevant title.
 
 Traceability:
-- Script file: `java/sqm-suite/src/test/java/com/example/sqm/suite/TestGoogleSearch.java`
+- Script file: `java/sqm-web/src/test/java/com/example/sqm/web/TestGoogleSearch.java`
 - Key selectors: `#sb_form_q`, `//ol[@id='b_results']//li[contains(@class,'b_algo')]//h2`, `ancestor::a`

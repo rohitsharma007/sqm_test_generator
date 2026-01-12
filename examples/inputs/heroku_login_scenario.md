@@ -25,5 +25,5 @@ Expected Result:
 - (Optional for real browser) The page URL changes to a secure area path and HTTP status is 200.
 
 Traceability:
-- Script file: `java/sqm-suite/src/test/java/com/example/sqm/suite/TestHerokuLogin.java`
+- Script file: `java/sqm-web/src/test/java/com/example/sqm/web/TestHerokuLogin.java`
 - Key selectors: `#username`, `#password`, `button[type='submit']`, `#flash`
