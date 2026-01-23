@@ -1,0 +1,65 @@
+{
+  "session_id": "example_google_search",
+  "starting_url": "https://www.google.com",
+  "prompt": "Open Google and search for Coforge and click on careers",
+  "browser": "chrome",
+  "actions": [
+    {
+      "step": 1,
+      "action": "navigate",
+      "description": "Navigate to Google homepage",
+      "url": "https://www.google.com"
+    },
+    {
+      "step": 2,
+      "action": "fill",
+      "description": "Enter 'Coforge' in search box",
+      "element": {
+        "primary": "input[name='q']",
+        "type": "css",
+        "fallbacks": [
+          "//input[@name='q']",
+          "textarea[name='q']"
+        ],
+        "attributes": {
+          "name": "q",
+          "type": "search"
+        }
+      },
+      "value": "Coforge"
+    },
+    {
+      "step": 3,
+      "action": "click",
+      "description": "Click Google Search button or press Enter",
+      "element": {
+        "primary": "input[type='submit'], button[type='submit']",
+        "type": "css",
+        "fallbacks": [
+          "//input[@type='submit']",
+          "//button[@type='submit']"
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "action": "wait",
+      "description": "Wait for search results to load",
+      "timeout": 3
+    },
+    {
+      "step": 5,
+      "action": "click",
+      "description": "Click on careers link",
+      "element": {
+        "primary": "a:contains('Career'), a:contains('Careers')",
+        "type": "css",
+        "fallbacks": [
+          "//a[contains(text(), 'Career')]",
+          "//a[contains(text(), 'Careers')]"
+        ],
+        "text_content": "careers"
+      }
+    }
+  ]
+}
