@@ -9,7 +9,10 @@ import sys
 from pathlib import Path
 import yaml
 
-from core.llm_interpreter import LLMInterpreter
+try:
+    from core.llm_interpreter_fixed import LLMInterpreter
+except ImportError:
+    from core.llm_interpreter import LLMInterpreter
 from recorders.browser_recorder import BrowserRecorder
 from generators.code_generator import CodeGenerator
 from generators.json_generator import JSONGenerator

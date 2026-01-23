@@ -4,9 +4,14 @@ Parses natural language prompts into structured web actions.
 """
 import re
 from typing import List, Dict, Any, Optional
-from langchain_community.llms import Ollama
-from langchain.prompts import PromptTemplate
-from langchain.chains import LLMChain
+try:
+    from langchain_community.llms import Ollama
+except ImportError:
+    from langchain.llms import Ollama
+try:
+    from langchain_core.prompts import PromptTemplate
+except ImportError:
+    from langchain.prompts import PromptTemplate
 import json
 import logging
 
@@ -91,10 +96,9 @@ Return ONLY the JSON array, no additional text.
 """
 
         prompt_obj = PromptTemplate(template=action_template, input_variables=["prompt"])
-        chain = LLMChain(llm=self.llm, prompt=prompt_obj)
 
         try:
-            result = chain.run(prompt=prompt)
+            result = self.llm.invoke(prompt_obj.format(prompt=prompt))
             logger.debug(f"LLM response: {result}")
 
             # Extract JSON from response
@@ -190,12 +194,13 @@ Return ONLY the JSON, no additional text.
             template=selector_template,
             input_variables=["element_description", "value_context"]
         )
-        chain = LLMChain(llm=self.llm, prompt=prompt_obj)
 
         try:
-            result = chain.run(
-                element_description=element_description,
-                value_context=value_context
+            result = self.llm.invoke(
+                prompt_obj.format(
+                    element_description=element_description,
+                    value_context=value_context
+                )
             )
 
             selector_data = self._extract_json_object(result)
