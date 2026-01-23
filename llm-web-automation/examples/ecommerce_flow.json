@@ -1,0 +1,111 @@
+{
+  "session_id": "example_ecommerce_flow",
+  "starting_url": "https://www.amazon.com",
+  "prompt": "Search for laptop, filter by price under 1000, add first item to cart",
+  "browser": "chrome",
+  "actions": [
+    {
+      "step": 1,
+      "action": "navigate",
+      "description": "Navigate to Amazon homepage",
+      "url": "https://www.amazon.com"
+    },
+    {
+      "step": 2,
+      "action": "fill",
+      "description": "Enter 'laptop' in search box",
+      "element": {
+        "primary": "input#twotabsearchtextbox",
+        "type": "css",
+        "fallbacks": [
+          "input[name='field-keywords']",
+          "//input[@id='twotabsearchtextbox']"
+        ],
+        "attributes": {
+          "id": "twotabsearchtextbox",
+          "type": "text"
+        }
+      },
+      "value": "laptop"
+    },
+    {
+      "step": 3,
+      "action": "click",
+      "description": "Click search button",
+      "element": {
+        "primary": "input#nav-search-submit-button",
+        "type": "css",
+        "fallbacks": [
+          "//input[@id='nav-search-submit-button']"
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "action": "wait",
+      "description": "Wait for search results",
+      "timeout": 3
+    },
+    {
+      "step": 5,
+      "action": "click",
+      "description": "Apply price filter (under $1000)",
+      "element": {
+        "primary": "a[href*='under-1000']",
+        "type": "css",
+        "fallbacks": [
+          "//a[contains(@href, 'under-1000')]",
+          ".a-link-normal:contains('Under $1,000')"
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "action": "wait",
+      "description": "Wait for filtered results",
+      "timeout": 2
+    },
+    {
+      "step": 7,
+      "action": "click",
+      "description": "Click first product",
+      "element": {
+        "primary": "div[data-component-type='s-search-result']:first-child h2 a",
+        "type": "css",
+        "fallbacks": [
+          "(//div[@data-component-type='s-search-result']//h2/a)[1]"
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "action": "wait",
+      "description": "Wait for product page to load",
+      "timeout": 3
+    },
+    {
+      "step": 9,
+      "action": "click",
+      "description": "Add to cart",
+      "element": {
+        "primary": "input#add-to-cart-button",
+        "type": "css",
+        "fallbacks": [
+          "//input[@id='add-to-cart-button']",
+          "button#add-to-cart-button"
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "action": "wait",
+      "description": "Wait for cart confirmation",
+      "timeout": 2
+    },
+    {
+      "step": 11,
+      "action": "screenshot",
+      "description": "Capture screenshot of cart confirmation"
+    }
+  ]
+}

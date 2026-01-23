@@ -1,0 +1,57 @@
+# LLM Web Automation Configuration
+
+llm:
+  provider: ollama  # ollama, openai, anthropic
+  model: llama3
+  temperature: 0.3
+  max_tokens: 2000
+
+browser:
+  driver: chrome  # chrome, firefox, safari, edge
+  headless: false
+  timeout: 30  # seconds
+  implicit_wait: 10
+  window_size:
+    width: 1920
+    height: 1080
+
+recording:
+  capture_screenshots: true
+  capture_network: true
+  capture_console: true
+  screenshot_on_error: true
+  wait_after_action: 500  # milliseconds
+
+output:
+  format: both  # code, json, both
+  language: python  # python, java
+  test_framework: pytest  # pytest, unittest, testng, junit
+  json_format: detailed  # detailed, compact
+  directory: output
+
+automation:
+  retry_failed_actions: true
+  max_retries: 3
+  smart_wait: true  # Wait for elements intelligently
+  handle_alerts: true
+  handle_popups: true
+
+selectors:
+  strategy: multi  # single, multi
+  priority:
+    - id
+    - name
+    - css
+    - xpath
+  fallback_enabled: true
+  ai_generation: true  # Use LLM to generate selectors
+
+authentication:
+  store_credentials: false  # Never store in plain text
+  session_handling: cookies  # cookies, local_storage, both
+  timeout: 60  # seconds
+
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  file: logs/automation.log
+  console: true

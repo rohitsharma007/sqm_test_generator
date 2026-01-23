@@ -1,0 +1,205 @@
+{
+  "session_id": "example_login_multi_page",
+  "starting_url": "https://portal.example.com",
+  "prompt": "Login to portal, navigate to reports, download Q4 summary, logout",
+  "browser": "chrome",
+  "authentication": {
+    "type": "form",
+    "login_url": "https://portal.example.com/login",
+    "post_auth_validation": "check for dashboard element"
+  },
+  "actions": [
+    {
+      "step": 1,
+      "action": "navigate",
+      "description": "Navigate to portal homepage",
+      "url": "https://portal.example.com"
+    },
+    {
+      "step": 2,
+      "action": "click",
+      "description": "Click login button",
+      "element": {
+        "primary": "a[href*='login'], button:contains('Login')",
+        "type": "css",
+        "fallbacks": [
+          "//a[contains(@href, 'login')]",
+          "//button[contains(text(), 'Login')]"
+        ],
+        "text_content": "login"
+      }
+    },
+    {
+      "step": 3,
+      "action": "wait",
+      "description": "Wait for login page to load",
+      "timeout": 2
+    },
+    {
+      "step": 4,
+      "action": "fill",
+      "description": "Enter username",
+      "element": {
+        "primary": "input[name='username'], input[type='email']",
+        "type": "css",
+        "fallbacks": [
+          "//input[@name='username']",
+          "//input[@type='email']",
+          "input#username"
+        ],
+        "attributes": {
+          "name": "username",
+          "type": "text"
+        }
+      },
+      "value": "user@example.com"
+    },
+    {
+      "step": 5,
+      "action": "fill",
+      "description": "Enter password",
+      "element": {
+        "primary": "input[type='password']",
+        "type": "css",
+        "fallbacks": [
+          "//input[@type='password']",
+          "input#password"
+        ],
+        "attributes": {
+          "type": "password"
+        }
+      },
+      "value": "SecurePassword123"
+    },
+    {
+      "step": 6,
+      "action": "click",
+      "description": "Click sign in button",
+      "element": {
+        "primary": "button[type='submit'], input[type='submit']",
+        "type": "css",
+        "fallbacks": [
+          "//button[@type='submit']",
+          "//input[@type='submit']",
+          "button:contains('Sign In')"
+        ],
+        "text_content": "sign in"
+      }
+    },
+    {
+      "step": 7,
+      "action": "wait",
+      "description": "Wait for dashboard to load",
+      "timeout": 5,
+      "wait_condition": "presence of dashboard element"
+    },
+    {
+      "step": 8,
+      "action": "screenshot",
+      "description": "Capture dashboard after login"
+    },
+    {
+      "step": 9,
+      "action": "click",
+      "description": "Navigate to Reports section",
+      "element": {
+        "primary": "a[href*='reports'], nav a:contains('Reports')",
+        "type": "css",
+        "fallbacks": [
+          "//a[contains(@href, 'reports')]",
+          "//nav//a[contains(text(), 'Reports')]"
+        ],
+        "text_content": "reports"
+      }
+    },
+    {
+      "step": 10,
+      "action": "wait",
+      "description": "Wait for reports page to load",
+      "timeout": 3
+    },
+    {
+      "step": 11,
+      "action": "click",
+      "description": "Click on Q4 Report",
+      "element": {
+        "primary": "a:contains('Q4'), a:contains('Q4 Report')",
+        "type": "css",
+        "fallbacks": [
+          "//a[contains(text(), 'Q4')]",
+          "//a[contains(text(), 'Q4 Report')]"
+        ],
+        "text_content": "Q4"
+      }
+    },
+    {
+      "step": 12,
+      "action": "wait",
+      "description": "Wait for report to load",
+      "timeout": 3
+    },
+    {
+      "step": 13,
+      "action": "click",
+      "description": "Click download button",
+      "element": {
+        "primary": "button:contains('Download'), a[href$='.pdf']",
+        "type": "css",
+        "fallbacks": [
+          "//button[contains(text(), 'Download')]",
+          "//a[contains(@href, '.pdf')]",
+          ".download-button"
+        ]
+      }
+    },
+    {
+      "step": 14,
+      "action": "wait",
+      "description": "Wait for download to start",
+      "timeout": 2
+    },
+    {
+      "step": 15,
+      "action": "screenshot",
+      "description": "Capture screenshot after download"
+    },
+    {
+      "step": 16,
+      "action": "click",
+      "description": "Click logout button",
+      "element": {
+        "primary": "a:contains('Logout'), button:contains('Logout')",
+        "type": "css",
+        "fallbacks": [
+          "//a[contains(text(), 'Logout')]",
+          "//button[contains(text(), 'Logout')]",
+          ".logout-button"
+        ],
+        "text_content": "logout"
+      }
+    },
+    {
+      "step": 17,
+      "action": "wait",
+      "description": "Wait for logout to complete",
+      "timeout": 2
+    }
+  ],
+  "metadata": {
+    "description": "Complex multi-page flow with authentication",
+    "complexity": "high",
+    "pages": [
+      "homepage",
+      "login",
+      "dashboard",
+      "reports",
+      "report-detail"
+    ],
+    "features": [
+      "authentication",
+      "navigation",
+      "download",
+      "logout"
+    ]
+  }
+}
