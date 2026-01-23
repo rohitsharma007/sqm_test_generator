@@ -60,6 +60,17 @@ class CodeGenerator:
 
     def _generate_python_selenium(self, session: AutomationSession) -> str:
         """Generate Python Selenium code"""
+
+        # Pre-generate all action codes
+        action_codes = []
+        for action in session.actions:
+            action_code = self._generate_action_code(action)
+            action_codes.append({
+                'step': action.step,
+                'description': action.description,
+                'code': action_code
+            })
+
         template = Template("""#!/usr/bin/env python3
 \"\"\"
 Generated automation script
@@ -90,9 +101,9 @@ class AutomationTest:
     def run(self):
         \"\"\"Execute automation steps\"\"\"
         try:
-{% for action in session.actions %}
+{% for action in action_codes %}
             # Step {{ action.step }}: {{ action.description }}
-{{ self._generate_action_code(action) | indent(12, first=true) }}
+{{ action.code | indent(12, first=true) }}
 {% endfor %}
 
             print("Automation completed successfully!")
@@ -127,7 +138,7 @@ if __name__ == "__main__":
 
         code = template.render(
             session=session,
-            self=self
+            action_codes=action_codes
         )
 
         return code
@@ -184,6 +195,17 @@ time.sleep(0.5)  # Brief pause after action"""
 
     def _generate_python_playwright(self, session: AutomationSession) -> str:
         """Generate Python Playwright code"""
+
+        # Pre-generate all action codes
+        action_codes = []
+        for action in session.actions:
+            action_code = self._generate_playwright_action(action)
+            action_codes.append({
+                'step': action.step,
+                'description': action.description,
+                'code': action_code
+            })
+
         template = Template("""#!/usr/bin/env python3
 \"\"\"
 Generated automation script (Playwright)
@@ -199,9 +221,9 @@ async def run_automation():
         page = await browser.new_page()
 
         try:
-{% for action in session.actions %}
+{% for action in action_codes %}
             # Step {{ action.step }}: {{ action.description }}
-{{ self._generate_playwright_action(action) | indent(12, first=true) }}
+{{ action.code | indent(12, first=true) }}
 {% endfor %}
 
             print("Automation completed successfully!")
@@ -214,7 +236,7 @@ if __name__ == "__main__":
     asyncio.run(run_automation())
 """)
 
-        code = template.render(session=session, self=self)
+        code = template.render(session=session, action_codes=action_codes)
         return code
 
     def _generate_playwright_action(self, action: WebAction) -> str:
@@ -250,6 +272,16 @@ if __name__ == "__main__":
         """
         logger.info("Generating Java TestNG code")
 
+        # Pre-generate all action codes
+        action_codes = []
+        for action in session.actions:
+            action_code = self._generate_java_action(action)
+            action_codes.append({
+                'step': action.step,
+                'description': action.description,
+                'code': action_code
+            })
+
         template = Template("""package com.example.sqm.web.generated;
 
 import org.testng.annotations.*;
@@ -284,9 +316,9 @@ public class GeneratedAutomationTest {
 
     @Test
     public void testAutomation() throws InterruptedException {
-{% for action in session.actions %}
+{% for action in action_codes %}
         // Step {{ action.step }}: {{ action.description }}
-{{ self._generate_java_action(action) | indent(8, first=true) }}
+{{ action.code | indent(8, first=true) }}
 {% endfor %}
 
         System.out.println("Automation completed successfully!");
@@ -315,7 +347,7 @@ public class GeneratedAutomationTest {
 }
 """)
 
-        code = template.render(session=session, self=self)
+        code = template.render(session=session, action_codes=action_codes)
 
         # Save to file
         if not output_file:
